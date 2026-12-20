@@ -80,8 +80,12 @@ def main(path):
         else:
             g = MOVING.get(t, "bars" if t == "base" else "chassis")
         groups.setdefault(g, []).append(w[f])
+    os.makedirs(os.path.join(OUT, "lo"), exist_ok=True)
     for g, l in groups.items():
-        save_stl(g, np.concatenate(l), 0.002)
+        tris = np.concatenate(l)
+        save_stl(g, tris, 0.002)
+        # Group 4 is used only for the transparent robots in video.py.
+        save_stl(os.path.join("lo", g), tris, 0.008)
 
     off = obj_after(s, "const official=")
     rows = [r for r in off["rows"]]

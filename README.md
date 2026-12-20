@@ -41,6 +41,64 @@ Viewer keys: Space pause, Right next stage, Down restart, Up follow camera.
 
 The robot is drawn with simple shapes because the CAD meshes are not distributed here. Physics is identical. If you have an `AXON-Studio.html` file and the right to use it, `python -m vex3d.import_axon AXON-Studio.html` adds the detailed look.
 
+## Reproduce the CAD viewer and 24-attempt montage
+
+Use a trusted checkout and trusted model files. The normalizers load through Python pickle.
+Start in a fresh folder with Python 3.12 and a working desktop OpenGL driver.
+No training server or CUDA installation is required.
+
+On Windows, extract the entire transfer package first. In the demo folder run
+`01-Setup.cmd` once, then `02-Live.cmd`, `03-Sample24.cmd` or `04-Full24.cmd`.
+For a Git checkout without meshes, drag your authorized `AXON-Studio.html` onto
+`01-Setup.cmd`. The setup uses the Windows Python launcher (`py -3.12`).
+The equivalent manual steps from the repository root are below.
+
+```bash
+python -m venv .venv
+# Windows Command Prompt
+.venv\Scripts\activate.bat
+# macOS or Linux instead
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m vex3d.import_axon "/path/to/AXON-Studio.html"
+```
+
+Skip the import if the matching STL package is already installed. Import rewrites
+`vex3d/assets/layout.json`. The reference HTML has SHA-256
+`fe6d5954039f7bdae6ada773ea28b873f3c822858ac187ba822e3d3c6856168f`.
+It supplies the robot, field and game pieces. No separate STEP import is needed.
+Expect 26 STL files in `vex3d/assets` and 12 smaller robot meshes in `lo/`.
+The live window should report `chassis=True, field meshes=8` and a viewer sync.
+The ninth field STL is replaced by separately colored toggles. Without CAD the
+viewer falls back to simple geometry. The movie requires CAD.
+
+```bash
+# Windows and Linux live window. On macOS replace python with mjpython for watch3d.py only.
+python watch3d.py --run models/learning_progress --only 10 20 30 40 --no-test
+
+# Short sample, 24 complete trials at one checkpoint, first four seconds rendered
+python video.py --run models/learning_progress --stages 10 --robots 24 --seed 4242 --size 360x640 --fps 10 --seconds 4 --out runs/sample24.mp4
+
+# Four checkpoints, 24 trials per stage, original dimensions and frame rate
+python video.py --run models/learning_progress --stages 10 20 30 40 --robots 24 --seed 4242 --size 720x1280 --fps 30 --out runs/demo24.mp4
+```
+
+The headings in `docs/demo.mp4` match attempts 354, 681, 1008 and 1335.
+They correspond to `models/learning_progress/stages/stage_010.zip` through
+`stage_040.zip` in increments of ten. Keep each matching `stage_NNN_vecnorm.pkl`
+beside its ZIP. The window shows one sampled rollout at a time (seed 777).
+The montage overlays independent rollouts and selects the leader by AWP, points,
+time and return. The commands use the original single-pin environment and
+proximity toggles from commit `14ae5c4`. The experimental physical-toggle and
+score-first work is separate. Seed 4242 is the renderer default. Fonts, sampling
+and graphics drivers can change the output. The original file is about 44.27 s.
+
+Tested on macOS with Python 3.12, MuJoCo 3.17.0, Gymnasium 1.4.0, NumPy 2.5.5,
+Torch 2.16.0, SB3 and sb3-contrib 2.9.2, Pillow 13.0.0 and imageio-ffmpeg 0.8.2.
+These packages are covered by `requirements.txt`. On this Mac the window synced
+but mjpython could stay alive after closing. Stop the remaining viewer with Ctrl+C.
+The Windows launchers require verification on a Windows desktop.
+
 ## Train your own
 
 ```bash
