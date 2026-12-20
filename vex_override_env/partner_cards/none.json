@@ -1,0 +1,2 @@
+{"name": "none", "description": "Partner does nothing useful (worst case): the agent must earn AWP alone.",
+ "reliability": 1.0, "start": {}, "waypoints": {"top": [], "bottom": []}, "events": {"top": [], "bottom": []}}

@@ -1,0 +1,17 @@
+{
+ "env": "3d",
+ "mode": "awp",
+ "stage": 2,
+ "jitter": false,
+ "timesteps": 500000,
+ "n_envs": 14,
+ "demo": 0.0,
+ "kl": 0.02,
+ "std": null,
+ "warm": 0,
+ "batch": 4096,
+ "seed": 100,
+ "out": "runs/v3_bastan",
+ "resume": null,
+ "physics": "MuJoCo 3D"
+}

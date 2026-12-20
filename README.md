@@ -1,2 +1,106 @@
 # Synapse
-A robot simulation that learns its own VEX V5 Override autonomous. We put the robot's CAD into a 3D physics sim, where AI finds a 15-second route over thousands of attempts. Trained from scratch, it earned the AWP in 100 of 100 simulated tests. Goal: let any team upload its CAD and train its own.
+
+[![tests](https://github.com/carbone-labs/Synapse/actions/workflows/tests.yml/badge.svg)](https://github.com/carbone-labs/Synapse/actions/workflows/tests.yml)
+
+A robot simulation that learns its own autonomous for VEX V5 "Override". The robot runs in a MuJoCo 3D physics field, and reinforcement learning (TRPO) improves its 15-second routine over thousands of attempts.
+
+[Türkçe README](README.tr.md)
+
+![24 simulated attempts at once, the best one solid](docs/demo.gif)
+
+[Full demo video](docs/demo.mp4). The solid robot is the best of 24 simultaneous attempts; the transparent ones are the others. "The winner multiplies" is a video edit, not evolution: every stage is one policy trained further.
+
+## Results
+
+All numbers are from simulation, on start positions not used in training, with the strict 14 mm seating tolerance. Nothing has been tested on a real robot yet.
+
+| Model | How it was trained | Test | Result |
+|---|---|---|---|
+| `models/two_pins_two_toggles` | Imitates a hand-written route, then RL | 200 starts | **200/200** full routine (2 pins + 2 toggles, AWP), 70 points |
+| `models/awp_from_scratch` | RL only, no demonstrations | two sets of 100 starts | AWP in **100/100** and **99/100**, 55 points |
+| `models/learning_progress` | RL only, all 10 checkpoints | training log | AWP from 0% to 98% over 500k steps |
+| Hand-written 2-pin route | Found by `tune_route.py` | 220 starts | 220/220, finishes in 12.8 s on average |
+
+Starts vary by ±3 cm and ±3°, with small sensor noise.
+
+## Quick start
+
+Python 3.10 or newer.
+
+```bash
+git clone https://github.com/carbone-labs/Synapse
+cd Synapse
+pip install -r requirements.txt
+
+python watch3d.py --run models/two_pins_two_toggles --no-test    # watch the best model
+python watch3d.py --run models/learning_progress --no-test       # watch it learn, stage by stage
+python evaluate3d.py models/two_pins_two_toggles/stages/stage_010.zip --episodes 200
+```
+
+Viewer keys: Space pause, Right next stage, Down restart, Up follow camera.
+
+The robot is drawn with simple shapes because the CAD meshes are not distributed here. Physics is identical. If you have an `AXON-Studio.html` file and the right to use it, `python -m vex3d.import_axon AXON-Studio.html` adds the detailed look.
+
+## Train your own
+
+```bash
+# A. from scratch: 1 pin + 2 toggles
+python train_trpo.py --env 3d --timesteps 1_000_000 --n-envs 8 --kl 0.02 --out runs/mine
+
+# B. 2 pins + 2 toggles: imitate the hand-written route, then improve with RL
+python imitate.py --two --workers 8 --episodes 720 --rounds 8 --out runs/imitation
+python train_trpo.py --env 3d --two-pins --resume runs/imitation/model.zip --warm 80_000 --batch 8000 --timesteps 3_000_000 --out runs/two
+```
+
+A checkpoint is saved every 10%. Training is CPU-bound, so more cores help more than a GPU.
+
+`--config robot.json` overrides any `Config3D` field in `vex3d/model.py`, for example:
+
+```json
+{"rpm": 200, "gear": 0.75, "wheel_r": 0.034925, "track": 0.298, "lift_speed": 0.35}
+```
+
+This changes drive and mechanism numbers. Body shape and mass still come from the sample robot.
+
+## How it works
+
+- **Action (6 values, 10 Hz):** forward, turn, roller, lift rate, head pitch rate, release. Physics runs at 200 Hz.
+- **Observation:** robot pose and speed, mechanism state, time left, goals and toggles relative to the claw, and the two nearest loose pins.
+- **Reward:** progress toward the next sub-goal, points, AWP and finishing early. Crossing the autonomous line, tipping over, touching the perimeter at the end and knocking the corner cup into the path cost points.
+- **Curriculum:** from-scratch training starts with a 60 mm seating tolerance and tightens to 14 mm as the robot succeeds.
+
+**Simulated physically:** chassis (it can tip), lift, head, collisions, loose pieces, motor curve.
+**Rule-based approximations:** roller intake, gripping, seating on a goal, toggle contact.
+
+### Measure these on a real robot
+
+- Lift speed, assumed 0.35 m/s
+- A toggle flips when the robot comes within 25 mm
+- Pre-seated yellow pins on neutral goals count toward AWP
+- The claw stays closed unless it is aligned with a goal (software interlock)
+
+## Files
+
+| Path | Purpose |
+|---|---|
+| `vex3d/env3d.py`, `vex3d/model.py` | 3D environment, reward, robot and field model |
+| `vex3d/scripted.py` | Hand-written reference routes |
+| `train_trpo.py`, `imitate.py`, `tune_route.py` | RL, imitation learning, route search |
+| `evaluate3d.py`, `watch3d.py`, `video.py` | Testing, 3D viewer, demo video (needs CAD meshes) |
+| `menu.py` | Text menu for your runs; copy `server.example.json` to `server.json` to sync from a training server |
+| `vex_override_env/`, `drive.py`, `watch.py`, `evaluate.py` | Earlier 2D environment, with WASD driving |
+| `docs/2d-training-variables.md` | 2D environment variables (Turkish) |
+| `tests/` | `python -m pytest -q tests` |
+
+Model files are Python pickles. Load only models you trust.
+
+## Roadmap
+
+- Try the routine on a real robot
+- Interface where a team uploads its CAD and trains its own autonomous
+- Two-robot alliance autonomous
+- More programs, such as VEX IQ, FTC and FRC
+
+## License
+
+[Apache 2.0](LICENSE). See [NOTICE](NOTICE) for third-party material. Not affiliated with or endorsed by VEX Robotics.

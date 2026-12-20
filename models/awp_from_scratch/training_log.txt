@@ -1,0 +1,1 @@
+% 10    302,512 adım    508 sn | son 100 bölüm: awp=0.99  halves=6.00  goals_ok=3.00  points=55.00  violation=0.00  perimeter_touch=0.01  agent_pins_scored=1.00  toggles=2.00  tipped=0.00  return=51.13  tolerans=14mm

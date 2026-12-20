@@ -1,0 +1,15 @@
+Synapse
+Copyright 2026 carbone-labs
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material
+- Robot and field CAD meshes are NOT included. vex3d/import_axon.py converts them locally
+  from an AXON-Studio.html file that you supply and have the right to use.
+- vex3d/assets/layout.json holds numeric data read from that file: field element positions,
+  joint definitions and the robot's mass table. Drive, intake and seating constants in
+  vex3d/model.py also come from AXON Studio (AXON / Egg Club).
+- docs/demo.mp4 and docs/demo.gif are renders that show the AXON robot and field CAD.
+
+VEX, VEX V5 and VEX Robotics are trademarks of their owner. This is an independent project,
+not affiliated with or endorsed by VEX Robotics or the REC Foundation.

@@ -1,0 +1,10 @@
+% 10     53,144 adım     90 sn | son 100 bölüm: awp=0.00  halves=2.91  goals_ok=1.40  points=25.80  violation=0.03  perimeter_touch=0.23  agent_pins_scored=0.66  toggles=0.85  tipped=0.00  return=11.37  tolerans=44mm
+% 20    102,200 adım    174 sn | son 100 bölüm: awp=0.00  halves=3.93  goals_ok=1.96  points=34.35  violation=0.00  perimeter_touch=0.26  agent_pins_scored=0.99  toggles=0.98  tipped=0.00  return=19.66  tolerans=25mm
+% 30    151,256 adım    261 sn | son 100 bölüm: awp=0.58  halves=5.30  goals_ok=2.65  points=48.00  violation=0.00  perimeter_touch=0.08  agent_pins_scored=1.00  toggles=1.65  tipped=0.00  return=41.54  tolerans=14mm
+% 40    200,312 adım    345 sn | son 100 bölüm: awp=0.90  halves=5.75  goals_ok=2.87  points=52.55  violation=0.01  perimeter_touch=0.00  agent_pins_scored=0.99  toggles=1.89  tipped=0.00  return=51.61  tolerans=14mm
+% 50    253,456 adım    432 sn | son 100 bölüm: awp=0.94  halves=5.92  goals_ok=2.96  points=54.20  violation=0.00  perimeter_touch=0.02  agent_pins_scored=1.00  toggles=1.96  tipped=0.00  return=54.25  tolerans=14mm
+% 60    302,512 adım    519 sn | son 100 bölüm: awp=0.99  halves=5.95  goals_ok=2.97  points=54.50  violation=0.00  perimeter_touch=0.00  agent_pins_scored=1.00  toggles=1.98  tipped=0.00  return=56.37  tolerans=14mm
+% 70    351,568 adım    606 sn | son 100 bölüm: awp=1.00  halves=6.00  goals_ok=3.00  points=55.00  violation=0.00  perimeter_touch=0.00  agent_pins_scored=1.00  toggles=2.00  tipped=0.00  return=58.03  tolerans=14mm
+% 80    400,624 adım    692 sn | son 100 bölüm: awp=1.00  halves=6.00  goals_ok=3.00  points=55.00  violation=0.00  perimeter_touch=0.00  agent_pins_scored=1.00  toggles=2.00  tipped=0.00  return=58.11  tolerans=14mm
+% 90    453,768 adım    786 sn | son 100 bölüm: awp=0.98  halves=5.93  goals_ok=2.96  points=54.30  violation=0.00  perimeter_touch=0.00  agent_pins_scored=1.00  toggles=1.97  tipped=0.00  return=57.64  tolerans=14mm
+%100    502,824 adım    876 sn | son 100 bölüm: awp=0.98  halves=5.93  goals_ok=2.96  points=54.30  violation=0.00  perimeter_touch=0.00  agent_pins_scored=1.00  toggles=1.97  tipped=0.00  return=57.84  tolerans=14mm

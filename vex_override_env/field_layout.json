@@ -1,0 +1,370 @@
+{
+  "_note": "Positions in INCHES, field centre (0,0), x right, y up. Read from the top-down field image (scale ~4.8 px/in). Edit this file to match the official field drawing. Red alliance is the lower-left side (x+y<0); blue is the 180-degree rotation of everything.",
+  "field_half_in": 70.5,
+  "autonomous_line": {
+    "normal": [
+      1,
+      1
+    ],
+    "offset_in": 0.0,
+    "red_side": "x+y<0"
+  },
+  "midfield_diamond_halfwidth_in": 23.8,
+  "start_poses_red": {
+    "bottom": [
+      -57.0,
+      -54.0,
+      0.0
+    ],
+    "top": [
+      -61.5,
+      46.0,
+      0.0
+    ]
+  },
+  "goals": [
+    {
+      "id": "red_left",
+      "pos": [
+        -47.3,
+        -23.8
+      ],
+      "kind": "alliance_red",
+      "wedge": "left",
+      "height_m": 0.12
+    },
+    {
+      "id": "red_bottom",
+      "pos": [
+        -23.8,
+        -47.3
+      ],
+      "kind": "alliance_red",
+      "wedge": "bottom",
+      "height_m": 0.12
+    },
+    {
+      "id": "blue_top",
+      "pos": [
+        23.8,
+        47.3
+      ],
+      "kind": "alliance_blue",
+      "wedge": "top",
+      "height_m": 0.12
+    },
+    {
+      "id": "blue_right",
+      "pos": [
+        47.3,
+        23.8
+      ],
+      "kind": "alliance_blue",
+      "wedge": "right",
+      "wedge_note": "",
+      "height_m": 0.12
+    },
+    {
+      "id": "neu_left",
+      "pos": [
+        -47.3,
+        23.8
+      ],
+      "kind": "neutral",
+      "wedge": "left",
+      "height_m": 0.12
+    },
+    {
+      "id": "neu_top",
+      "pos": [
+        -23.8,
+        47.3
+      ],
+      "kind": "neutral",
+      "wedge": "top",
+      "height_m": 0.12
+    },
+    {
+      "id": "neu_right",
+      "pos": [
+        47.3,
+        -23.8
+      ],
+      "kind": "neutral",
+      "wedge": "right",
+      "height_m": 0.12
+    },
+    {
+      "id": "neu_bottom",
+      "pos": [
+        23.8,
+        -47.3
+      ],
+      "kind": "neutral",
+      "wedge": "bottom",
+      "height_m": 0.12
+    },
+    {
+      "id": "neu_center",
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "kind": "neutral_tall",
+      "wedge": "mid",
+      "height_m": 0.25
+    }
+  ],
+  "toggles": [
+    {
+      "id": "left",
+      "pos": [
+        -70.5,
+        0.0
+      ],
+      "wedge": "left",
+      "half_len_in": 13.5
+    },
+    {
+      "id": "bottom",
+      "pos": [
+        0.0,
+        -70.5
+      ],
+      "wedge": "bottom",
+      "half_len_in": 13.5
+    },
+    {
+      "id": "right",
+      "pos": [
+        70.5,
+        0.0
+      ],
+      "wedge": "right",
+      "half_len_in": 13.5
+    },
+    {
+      "id": "top",
+      "pos": [
+        0.0,
+        70.5
+      ],
+      "wedge": "top",
+      "half_len_in": 13.5
+    }
+  ],
+  "pin_clusters": [
+    {
+      "center": [
+        -47.3,
+        47.3
+      ]
+    },
+    {
+      "center": [
+        -23.8,
+        23.8
+      ]
+    },
+    {
+      "center": [
+        23.8,
+        -23.8
+      ]
+    },
+    {
+      "center": [
+        47.3,
+        -47.3
+      ]
+    }
+  ],
+  "pin_cluster_arms": {
+    "_note": "arm direction -> pin type (outer colour first, inner yellow). 2 RY + 2 BY per cluster => 8 RY + 8 BY on the field (matches manual counts).",
+    "left": "RY",
+    "down": "RY",
+    "up": "BY",
+    "right": "BY"
+  },
+  "singles": [
+    {
+      "pos": [
+        0.0,
+        23.8
+      ],
+      "type": "RB"
+    },
+    {
+      "pos": [
+        -23.8,
+        0.0
+      ],
+      "type": "RB"
+    },
+    {
+      "pos": [
+        23.8,
+        0.0
+      ],
+      "type": "RB"
+    },
+    {
+      "pos": [
+        0.0,
+        -23.8
+      ],
+      "type": "RB"
+    },
+    {
+      "pos": [
+        47.3,
+        47.3
+      ],
+      "type": "YY"
+    },
+    {
+      "pos": [
+        23.8,
+        23.8
+      ],
+      "type": "YY"
+    },
+    {
+      "pos": [
+        -23.8,
+        -23.8
+      ],
+      "type": "YY"
+    },
+    {
+      "pos": [
+        -47.3,
+        -47.3
+      ],
+      "type": "YY"
+    }
+  ],
+  "loaders": [
+    {
+      "id": "L_red_1",
+      "pos": [
+        -69.2,
+        23.75
+      ],
+      "approach": [
+        -64.0,
+        23.75
+      ],
+      "side": "red",
+      "pin": "RY",
+      "stock": 5,
+      "enabled": true
+    },
+    {
+      "id": "L_red_2",
+      "pos": [
+        -69.2,
+        -23.75
+      ],
+      "approach": [
+        -64.0,
+        -23.75
+      ],
+      "side": "red",
+      "pin": "RY",
+      "stock": 5,
+      "enabled": true
+    },
+    {
+      "id": "L_blue_1",
+      "pos": [
+        69.2,
+        23.75
+      ],
+      "approach": [
+        64.0,
+        23.75
+      ],
+      "side": "blue",
+      "pin": "BY",
+      "stock": 5,
+      "enabled": true
+    },
+    {
+      "id": "L_blue_2",
+      "pos": [
+        69.2,
+        -23.75
+      ],
+      "approach": [
+        64.0,
+        -23.75
+      ],
+      "side": "blue",
+      "pin": "BY",
+      "stock": 5,
+      "enabled": true
+    },
+    {
+      "id": "L_top_1",
+      "pos": [
+        -23.75,
+        69.2
+      ],
+      "approach": [
+        -23.75,
+        64.0
+      ],
+      "side": "neutral",
+      "pin": "YY",
+      "stock": 0,
+      "enabled": false
+    },
+    {
+      "id": "L_top_2",
+      "pos": [
+        23.75,
+        69.2
+      ],
+      "approach": [
+        23.75,
+        64.0
+      ],
+      "side": "neutral",
+      "pin": "YY",
+      "stock": 0,
+      "enabled": false
+    },
+    {
+      "id": "L_bot_1",
+      "pos": [
+        -23.75,
+        -69.2
+      ],
+      "approach": [
+        -23.75,
+        -64.0
+      ],
+      "side": "neutral",
+      "pin": "YY",
+      "stock": 0,
+      "enabled": false
+    },
+    {
+      "id": "L_bot_2",
+      "pos": [
+        23.75,
+        -69.2
+      ],
+      "approach": [
+        23.75,
+        -64.0
+      ],
+      "side": "neutral",
+      "pin": "YY",
+      "stock": 0,
+      "enabled": false
+    }
+  ],
+  "_start_note": "ASSUMPTION: legal starting boxes are not specified in the image; footprints must stay on the red side of the Autonomous Line (x+y<0)."
+}

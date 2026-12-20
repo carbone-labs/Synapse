@@ -1,0 +1,18 @@
+{
+ "env": "3d",
+ "mode": "awp",
+ "stage": 2,
+ "jitter": false,
+ "timesteps": 3000000,
+ "n_envs": 16,
+ "demo": 0.0,
+ "kl": 0.01,
+ "std": null,
+ "two_pins": true,
+ "warm": 80000,
+ "batch": 8000,
+ "seed": 200,
+ "out": "runs/v6_garanti",
+ "resume": "runs/taklit3/model.zip",
+ "physics": "MuJoCo 3D"
+}

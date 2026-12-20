@@ -1,0 +1,12 @@
+gymnasium>=1.0
+numpy>=2.0
+mujoco>=3.2,<4            # 3D environment (vex3d)
+torch>=2.3
+stable-baselines3>=2.3
+sb3-contrib>=2.3          # TRPO
+pillow
+imageio-ffmpeg            # video.py
+pytest                    # tests
+# optional:
+# pybullet>=3.2           # 2D environment with PyBullet; without it planar_physics.py is used
+# tensorboard             # training curves

@@ -1,0 +1,15 @@
+{
+ "source": "VEX_Override_Concept_Robot_-_Fielding_Mode.stp",
+ "units": "m",
+ "frame": "x=forward(CAD Z), y=lateral(CAD X), z=up(CAD Y); origin at footprint centre on ground",
+ "length_x_m": 0.43074360453380767,
+ "width_y_m": 0.3670897362417446,
+ "height_z_m": 0.42733357407871414,
+ "cad_volume_mm3": 2813170.85,
+ "cad_com_m_in_sim_frame": [
+  -0.015137002266904342,
+  0.0008648680627745035,
+  0.10370479435633403
+ ],
+ "faces_visual": 23124
+}

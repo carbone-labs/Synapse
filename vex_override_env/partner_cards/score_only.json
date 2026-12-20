@@ -1,0 +1,8 @@
+{"name": "score_only", "description": "Partner scores its preload into the nearest left-side goal, no toggle.",
+ "reliability": 0.95, "start": {},
+ "waypoints": {
+   "top":    [[0,-61.5,46,0],[4,-57.0,40,-60],[7,-56,30,-70],[9,-56,30,-70]],
+   "bottom": [[0,-57,-54,0],[4,-60.0,-40,60],[7,-62,-32,60],[9,-62,-32,60]]},
+ "events": {
+   "top":    [{"t": 7.0, "type": "score", "goal": "neu_left", "pin": "RY"}],
+   "bottom": [{"t": 7.0, "type": "score", "goal": "red_left", "pin": "RY"}]}}

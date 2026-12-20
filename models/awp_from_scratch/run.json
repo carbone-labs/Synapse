@@ -1,0 +1,16 @@
+{
+ "env": "3d",
+ "mode": "awp",
+ "stage": 2,
+ "jitter": false,
+ "timesteps": 3000000,
+ "n_envs": 14,
+ "demo": 0.0,
+ "kl": 0.02,
+ "std": null,
+ "batch": 4096,
+ "seed": 100,
+ "out": "runs/v2_sifir_kl",
+ "resume": null,
+ "physics": "MuJoCo 3D"
+}

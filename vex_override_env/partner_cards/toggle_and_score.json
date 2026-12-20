@@ -1,0 +1,8 @@
+{"name": "toggle_and_score", "description": "Partner flips the LEFT toggle to red, then scores its preload into a left-side goal.",
+ "reliability": 0.9, "start": {},
+ "waypoints": {
+   "top":    [[0,-61.5,46,0],[3,-60,20,180],[4,-60,12,180],[5,-60,12,180],[8,-58,32,-70],[10,-58,32,-70]],
+   "bottom": [[0,-57,-54,0],[3,-60,-20,180],[4,-60,-12,180],[5,-60,-12,180],[8,-60,-30,60],[10,-60,-30,60]]},
+ "events": {
+   "top":    [{"t": 4.5, "type": "toggle", "wall": "left", "color": "red"}, {"t": 9.0, "type": "score", "goal": "neu_left", "pin": "RY"}],
+   "bottom": [{"t": 4.5, "type": "toggle", "wall": "left", "color": "red"}, {"t": 9.0, "type": "score", "goal": "red_left", "pin": "RY"}]}}

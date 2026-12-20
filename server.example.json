@@ -1,0 +1,5 @@
+{
+ "host": "user@training-server",
+ "path": "/path/to/Synapse",
+ "key": "~/.ssh/id_ed25519"
+}
