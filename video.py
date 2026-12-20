@@ -87,6 +87,11 @@ class Stage:
         self.opt, self.gopt, self.fopt = mujoco.MjvOption(), mujoco.MjvOption(), mujoco.MjvOption()
         self.fopt.geomgroup[:] = [0, 1, 0, 0, 0, 0]
         self.opt.geomgroup[:], self.gopt.geomgroup[:] = self.opt_groups, [0, 0, 0, 1, 1, 0]
+        # Older imports have no low-detail robot meshes. Keep all links visible.
+        detail = {m.mesh(m.geom_dataid[g]).name for g in np.flatnonzero(m.geom_group == 2)}
+        low = {m.mesh(m.geom_dataid[g]).name for g in np.flatnonzero(m.geom_group == 4)}
+        if not all("lo_" + name in low for name in detail):
+            self.gopt.geomgroup[:] = [0, 0, 1, 1, 0, 0]
         self.r = Renderer(m, h * ss, w * ss, max_geom=8000)
         self.r.scene.flags[mujoco.mjtRndFlag.mjRND_REFLECTION] = 0
         self.cam = mujoco.MjvCamera()
@@ -229,10 +234,18 @@ def main():
     ap.add_argument("--seed", type=int, default=4242)
     ap.add_argument("--preview", type=float, nargs="+")
     ap.add_argument("--out", default="runs/demo.mp4")
+    ap.add_argument("--seconds", type=float, help="Render only the first N seconds of the montage")
     a = ap.parse_args()
+    if a.jobs < 1 or a.robots < 1 or a.fps < 1 or (a.seconds is not None and not a.seconds * a.fps >= 1):
+        ap.error("Expected positive jobs, robots, fps and at least one frame")
+    if not has_meshes():
+        ap.error("Import AXON-Studio.html or install the CAD package first")
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     from policy import Policy
     files = {int(re.search(r"stage_(\d+)\.zip", f)[1]): f for f in glob.glob(os.path.join(a.run, "stages", "stage_*.zip"))}
     pcts = a.stages or sorted(files)
+    if not pcts or set(pcts) - files.keys():
+        ap.error("Missing requested stages in " + a.run)
     gens = []
     for j, p in enumerate(pcts):
         pol = Policy(files[p])
@@ -254,6 +267,9 @@ def main():
     import multiprocessing as mp
     import subprocess
     n, t0 = int(total * a.fps), time.time()
+    if a.seconds is not None:
+        n = min(n, int(a.seconds * a.fps))
+    a.jobs = min(a.jobs, n)
     cut = np.linspace(0, n, a.jobs + 1).astype(int)
     parts = [f"{a.out}.{k}.mp4" for k in range(a.jobs)]
     jobs = [(gens, seg, total, w, h, a.ss, a.fps, int(cut[k]), int(cut[k + 1]), parts[k], k) for k in range(a.jobs)]
@@ -271,7 +287,7 @@ def main():
                     "-movflags", "+faststart", a.out], check=True)
     for p in parts + [a.out + ".txt"]:
         os.remove(p)
-    print(f"yazıldı: {a.out}  {n} kare, {total:.1f} sn video, {time.time() - t0:.0f} sn sürdü")
+    print(f"yazıldı: {a.out}  {n} kare, {n / a.fps:.1f} sn video, {time.time() - t0:.0f} sn sürdü")
 
 
 def render_part(job):

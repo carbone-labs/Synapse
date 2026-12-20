@@ -27,6 +27,11 @@ class Show:
     def __init__(self, stages, results):
         self.stages, self.results = stages, results          # [(başlık, anahtar, politika fabrikası)]
         self.env = Vex3DEnv(Config3D(visual=True))
+        m = self.env.model
+        visible = {m.mesh(m.geom_dataid[g]).name for g in range(m.ngeom)
+                   if m.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH and m.geom_rgba[g, 3] > 0}
+        fields = sum(name.startswith("field_") for name in visible)
+        print(f"Live CAD: chassis={'chassis' in visible}, field meshes={fields}", flush=True)
         self.i, self.pause, self.restart, self.follow = 0, False, True, False
 
     def key(self, code):
@@ -60,6 +65,7 @@ class Show:
         e, t0 = self.env, time.time()
         with mujoco.viewer.launch_passive(e.model, e.data, key_callback=self.key, show_left_ui=False, show_right_ui=False) as v:
             v.cam.lookat[:], v.cam.distance, v.cam.azimuth, v.cam.elevation = [-.55, -.55, .1], 3.0, 60, -42
+            first_frame = True
             result, wait, nxt = "", 0, time.perf_counter()
             while v.is_running() and (seconds is None or time.time() - t0 < seconds):
                 if self.restart:
@@ -82,6 +88,9 @@ class Show:
                 v.user_scn.flags[mujoco.mjtRndFlag.mjRND_WIREFRAME] = 0
                 self.text(v, result)
                 v.sync()
+                if first_frame:
+                    print("MuJoCo viewer synced", flush=True)
+                    first_frame = False
                 nxt = max(nxt + e.dt, time.perf_counter() - .1)
                 time.sleep(max(0.0, nxt - time.perf_counter()))
 
@@ -97,6 +106,9 @@ def main():
     ap.add_argument("--deterministic", action="store_true", help="ekranda gürültüsüz politikayı oynat")
     ap.add_argument("--seconds", type=float, default=None, help="bu süre sonunda pencereyi kapat")
     a = ap.parse_args()
+    # Small policies only need one CPU thread. Avoid lingering OpenMP workers on mjpython.
+    import torch
+    torch.set_num_threads(1)
     if a.scripted:
         Show([("Referans otonom", "scripted", lambda e: Scripted3D(e).act)], {}).run(a.seconds)
         return
